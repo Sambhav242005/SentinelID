@@ -8,22 +8,21 @@ from routes import main_blueprint
 def create_app():
     app = Flask(__name__)
     app.config.from_object(config)
-    
+
     # Initialize SQLAlchemy
     db.init_app(app)
 
-    # --- ✅ Enable CORS ---
-    # Allow both local development and production frontend domains
+    # Enable CORS
     CORS(app, resources={r"/*": {"origins": "*"}})
 
-    # --- ✅ Register Blueprints ---
+    # Register ALL blueprints through main_blueprint
     app.register_blueprint(main_blueprint, url_prefix="/api")
 
-    # --- ✅ Auto-create tables only in development ---
+    # Auto-create tables only in dev
     with app.app_context():
         db.create_all()
 
-    # Optional health check route
+    # Health check
     @app.route("/api/ping")
     def ping():
         return {"message": "pong"}
@@ -33,4 +32,4 @@ def create_app():
 
 if __name__ == "__main__":
     app = create_app()
-    app.run(debug=True, threaded=False,port=5000,host="0.0.0.0")
+    app.run(debug=True, threaded=False, port=5000, host="0.0.0.0")
